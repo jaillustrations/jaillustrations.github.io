@@ -339,15 +339,21 @@ grid-auto-flow: row dense;
   cursor: pointer;
   padding: 0 5px;
 }
- /* POSTCARD GALLERY */
+/* POSTCARD GALLERY — masonry layout */
 
-.postcard-grid .postcard-artwork {
-  width: 100%;
-  max-width: 220px;
-  justify-self: center;
+#postcards .postcard-grid {
+  display: block;
+  max-width: 1160px;
+  margin: 0 auto;
+  position: relative;
 }
 
-.postcard-grid .postcard-artwork img {
+#postcards .postcard-artwork {
+  position: absolute;
+  margin: 0;
+}
+
+#postcards .postcard-artwork img {
   display: block;
   width: 100%;
   height: auto;
