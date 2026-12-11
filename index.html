@@ -785,24 +785,18 @@ grid-auto-flow: row dense;
   grid-column: span 2;
 }
 
-/* Wider, more compact prints gallery */
+/* PRINTS — masonry layout */
 
 #prints .art-grid {
-  max-width: 1320px;
-grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 30px 20px;
+  display: block;
+  max-width: 1160px;
+  margin: 0 auto;
+  position: relative;
 }
 
-@media (max-width: 800px) {
-  #prints .art-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  #prints .art-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+#prints .artwork {
+  position: absolute;
+  margin: 0;
 }
 /* Same overall width for prints and postcards */
 
