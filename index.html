@@ -1512,12 +1512,18 @@ function layoutPrints() {
   gallery.style.height = `${Math.max(...columnHeights)}px`;
 }
 
-window.addEventListener("load", layoutPrints);
-window.addEventListener("resize", layoutPrints);
+const printImages = [...document.querySelectorAll("#prints img")];
 
-document.querySelectorAll("#prints img").forEach((img) => {
+printImages.forEach((img) => {
+  img.loading = "eager";
   img.addEventListener("load", layoutPrints);
 });
+
+window.addEventListener("resize", layoutPrints);
+
+Promise.all(
+  printImages.map((img) => img.decode().catch(() => {}))
+).then(layoutPrints);
   // Update footer year
   document.getElementById("year").textContent =
     new Date().getFullYear();
