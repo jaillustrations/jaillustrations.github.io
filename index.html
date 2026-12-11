@@ -1546,8 +1546,8 @@ function layoutPostcards() {
     for (let i = 0; i <= slots - occupiedSlots; i++) {
       const height = Math.max(...heights.slice(i, i + occupiedSlots));
 
-      if (height < shortestHeight && i * slotWidth + width <= gallery.clientWidth) {
-        shortestHeight = height;
+if (height < shortestHeight && i * slotWidth + width <= gallery.clientWidth + 1) {
+  shortestHeight = height;
         bestSlot = i;
       }
     }
