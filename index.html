@@ -1464,6 +1464,60 @@ grid-auto-flow: row dense;
 
 
   <script>
+    // PRINTS — masonry layout
+function layoutPrints() {
+  const gallery = document.querySelector("#prints .art-grid");
+  if (!gallery) return;
+
+  const artworks = [...gallery.querySelectorAll(".artwork")];
+  const gap = 30;
+  const columns = window.innerWidth <= 480 ? 2 :
+                  window.innerWidth <= 800 ? 4 : 6;
+
+  const columnWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
+  const columnHeights = Array(columns).fill(0);
+
+  artworks.forEach((artwork) => {
+    const span = window.innerWidth <= 480 ? 2 :
+                 artwork.classList.contains("artwork-featured") ? 2 :
+                 artwork.classList.contains("artwork-medium") ? 1 :
+                 artwork.classList.contains("art-landscape") ? 2 : 1;
+
+    const width = columnWidth * span + gap * (span - 1);
+
+    let bestColumn = 0;
+    let shortestHeight = Infinity;
+
+    for (let i = 0; i <= columns - span; i++) {
+      const height = Math.max(...columnHeights.slice(i, i + span));
+
+      if (height < shortestHeight) {
+        shortestHeight = height;
+        bestColumn = i;
+      }
+    }
+
+    artwork.style.width = `${width}px`;
+    artwork.style.left = `${bestColumn * (columnWidth + gap)}px`;
+    artwork.style.top = `${shortestHeight}px`;
+
+    const image = artwork.querySelector("img");
+    const artworkHeight = width * (image.naturalHeight / image.naturalWidth);
+
+    for (let i = bestColumn; i < bestColumn + span; i++) {
+      columnHeights[i] = shortestHeight + artworkHeight + gap;
+    }
+  });
+
+  gallery.style.height = `${Math.max(...columnHeights)}px`;
+}
+
+window.addEventListener("load", layoutPrints);
+window.addEventListener("resize", layoutPrints);
+
+document.querySelectorAll("#prints img").forEach((img) => {
+  img.addEventListener("load", layoutPrints);
+});
   // Update footer year
   document.getElementById("year").textContent =
     new Date().getFullYear();
