@@ -1525,35 +1525,27 @@ function layoutPostcards() {
 
   const artworks = [...gallery.querySelectorAll(".postcard-artwork")];
   const gap = 18;
-
   const columns = window.innerWidth <= 480 ? 2 :
                   window.innerWidth <= 800 ? 3 : 5;
 
-  const unitWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
-  const slots = columns * 4;
-  const slotWidth = (unitWidth + gap) / 4;
-  const heights = Array(slots).fill(0);
+  const columnWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
+  const columnHeights = Array(columns).fill(0);
 
   artworks.forEach((artwork) => {
-    const featured = artwork.classList.contains("postcard-featured");
-    const span = featured ? 1.25 : 1;
-    const occupiedSlots = Math.round(span * 4);
-    const width = unitWidth * span + gap * (span - 1);
+    const width = columnWidth;
 
-    let bestSlot = 0;
+    let bestColumn = 0;
     let shortestHeight = Infinity;
 
-    for (let i = 0; i <= slots - occupiedSlots; i++) {
-      const height = Math.max(...heights.slice(i, i + occupiedSlots));
-
-if (height < shortestHeight && i * slotWidth + width <= gallery.clientWidth + 1) {
-  shortestHeight = height;
-        bestSlot = i;
+    for (let i = 0; i < columns; i++) {
+      if (columnHeights[i] < shortestHeight) {
+        shortestHeight = columnHeights[i];
+        bestColumn = i;
       }
     }
 
     artwork.style.width = `${width}px`;
-    artwork.style.left = `${bestSlot * slotWidth}px`;
+    artwork.style.left = `${bestColumn * (columnWidth + gap)}px`;
     artwork.style.top = `${shortestHeight}px`;
 
     const image = artwork.querySelector("img");
@@ -1561,12 +1553,10 @@ if (height < shortestHeight && i * slotWidth + width <= gallery.clientWidth + 1)
       ? width * (image.naturalHeight / image.naturalWidth)
       : width;
 
-    for (let i = bestSlot; i < bestSlot + occupiedSlots; i++) {
-      heights[i] = shortestHeight + artworkHeight + gap;
-    }
+    columnHeights[bestColumn] = shortestHeight + artworkHeight + gap;
   });
 
-  gallery.style.height = `${Math.max(...heights)}px`;
+  gallery.style.height = `${Math.max(...columnHeights)}px`;
 }
 const postcardImages = [...document.querySelectorAll("#postcards img")];
 
