@@ -1091,8 +1091,8 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Aussie Coordinates</span></div>
     </article>
 
-    <article class="postcard-artwork">
-      <img src="postcards/aussie.jpg" alt="Aussie postcard" loading="lazy">
+class="postcard-artwork postcard-featured"
+    <img src="postcards/aussie.jpg" alt="Aussie postcard" loading="lazy">
       <div class="artwork-caption"><span>Aussie</span></div>
     </article>
 
@@ -1121,7 +1121,7 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Cheetah</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/circle-palm.jpg" alt="Circle Palm postcard" loading="lazy">
       <div class="artwork-caption"><span>Circle Palm</span></div>
     </article>
@@ -1136,7 +1136,7 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Circles</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/cockatoo.jpg" alt="Cockatoo postcard" loading="lazy">
       <div class="artwork-caption"><span>Cockatoo</span></div>
     </article>
@@ -1146,7 +1146,7 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Diver & Shark</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/hippie-van.jpg" alt="Hippie Van postcard" loading="lazy">
       <div class="artwork-caption"><span>Hippie Van</span></div>
     </article>
@@ -1196,12 +1196,12 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Mosaic</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/octopus.jpg" alt="Octopus postcard" loading="lazy">
       <div class="artwork-caption"><span>Octopus</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/orca.jpg" alt="Orca postcard" loading="lazy">
       <div class="artwork-caption"><span>Orca</span></div>
     </article>
@@ -1211,7 +1211,7 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Rhino</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/shark.jpg" alt="Shark postcard" loading="lazy">
       <div class="artwork-caption"><span>Shark</span></div>
     </article>
@@ -1236,7 +1236,7 @@ grid-auto-flow: row dense;
       <div class="artwork-caption"><span>Turtle</span></div>
     </article>
 
-    <article class="postcard-artwork">
+    class="postcard-artwork postcard-featured"
       <img src="postcards/van-life.jpg" alt="Van Life postcard" loading="lazy">
       <div class="artwork-caption"><span>Van Life</span></div>
     </article>
@@ -1527,26 +1527,33 @@ function layoutPostcards() {
   const gap = 18;
 
   const columns = window.innerWidth <= 480 ? 2 :
-                  window.innerWidth <= 800 ? 3 : 4;
+                  window.innerWidth <= 800 ? 3 : 5;
 
-  const columnWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
-  const columnHeights = Array(columns).fill(0);
+  const unitWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
+  const slots = columns * 4;
+  const slotWidth = (unitWidth + gap) / 4;
+  const heights = Array(slots).fill(0);
 
   artworks.forEach((artwork) => {
-    const width = columnWidth;
+    const featured = artwork.classList.contains("postcard-featured");
+    const span = featured ? 1.25 : 1;
+    const occupiedSlots = Math.round(span * 4);
+    const width = unitWidth * span + gap * (span - 1);
 
-    let bestColumn = 0;
+    let bestSlot = 0;
     let shortestHeight = Infinity;
 
-    for (let i = 0; i < columns; i++) {
-      if (columnHeights[i] < shortestHeight) {
-        shortestHeight = columnHeights[i];
-        bestColumn = i;
+    for (let i = 0; i <= slots - occupiedSlots; i++) {
+      const height = Math.max(...heights.slice(i, i + occupiedSlots));
+
+      if (height < shortestHeight && i * slotWidth + width <= gallery.clientWidth) {
+        shortestHeight = height;
+        bestSlot = i;
       }
     }
 
     artwork.style.width = `${width}px`;
-    artwork.style.left = `${bestColumn * (columnWidth + gap)}px`;
+    artwork.style.left = `${bestSlot * slotWidth}px`;
     artwork.style.top = `${shortestHeight}px`;
 
     const image = artwork.querySelector("img");
@@ -1554,12 +1561,13 @@ function layoutPostcards() {
       ? width * (image.naturalHeight / image.naturalWidth)
       : width;
 
-    columnHeights[bestColumn] = shortestHeight + artworkHeight + gap;
+    for (let i = bestSlot; i < bestSlot + occupiedSlots; i++) {
+      heights[i] = shortestHeight + artworkHeight + gap;
+    }
   });
 
-  gallery.style.height = `${Math.max(...columnHeights)}px`;
+  gallery.style.height = `${Math.max(...heights)}px`;
 }
-
 const postcardImages = [...document.querySelectorAll("#postcards img")];
 
 postcardImages.forEach((img) => {
