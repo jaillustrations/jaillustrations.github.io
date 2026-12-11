@@ -1502,6 +1502,7 @@ function layoutPrints() {
         bestColumn = i;
       }
     }
+    
 
     artwork.style.width = `${width}px`;
     artwork.style.left = `${bestColumn * (columnWidth + gap)}px`;
@@ -1517,7 +1518,61 @@ function layoutPrints() {
 
   gallery.style.height = `${Math.max(...columnHeights)}px`;
 }
+// POSTCARDS — masonry layout
+function layoutPostcards() {
+  const gallery = document.querySelector("#postcards .postcard-grid");
+  if (!gallery) return;
 
+  const artworks = [...gallery.querySelectorAll(".postcard-artwork")];
+  const gap = 18;
+
+  const columns = window.innerWidth <= 480 ? 2 :
+                  window.innerWidth <= 800 ? 3 : 4;
+
+  const columnWidth = (gallery.clientWidth - gap * (columns - 1)) / columns;
+  const columnHeights = Array(columns).fill(0);
+
+  artworks.forEach((artwork) => {
+    const width = columnWidth;
+
+    let bestColumn = 0;
+    let shortestHeight = Infinity;
+
+    for (let i = 0; i < columns; i++) {
+      if (columnHeights[i] < shortestHeight) {
+        shortestHeight = columnHeights[i];
+        bestColumn = i;
+      }
+    }
+
+    artwork.style.width = `${width}px`;
+    artwork.style.left = `${bestColumn * (columnWidth + gap)}px`;
+    artwork.style.top = `${shortestHeight}px`;
+
+    const image = artwork.querySelector("img");
+    const artworkHeight = image.naturalWidth
+      ? width * (image.naturalHeight / image.naturalWidth)
+      : width;
+
+    columnHeights[bestColumn] = shortestHeight + artworkHeight + gap;
+  });
+
+  gallery.style.height = `${Math.max(...columnHeights)}px`;
+}
+
+const postcardImages = [...document.querySelectorAll("#postcards img")];
+
+postcardImages.forEach((img) => {
+  img.loading = "eager";
+  img.addEventListener("load", layoutPostcards);
+});
+
+window.addEventListener("load", layoutPostcards);
+window.addEventListener("resize", layoutPostcards);
+
+Promise.all(
+  postcardImages.map((img) => img.decode().catch(() => {}))
+).then(layoutPostcards);
 const printImages = [...document.querySelectorAll("#prints img")];
 
 printImages.forEach((img) => {
