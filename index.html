@@ -846,6 +846,34 @@ grid-template-columns: repeat(6, minmax(0, 1fr));
 .instagram-link:hover {
   color: var(--accent);
 }
+    /* PRINTS — organic artwork sizes */
+
+#prints .artwork-featured {
+  grid-column: span 3;
+}
+
+#prints .artwork-medium {
+  grid-column: span 2;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  #prints .artwork-featured {
+    grid-column: span 2;
+  }
+
+  #prints .artwork-medium {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #prints .artwork-featured,
+  #prints .artwork-medium {
+    grid-column: span 2;
+  }
+}
   </style>
 </head>
 
@@ -886,32 +914,32 @@ grid-template-columns: repeat(6, minmax(0, 1fr));
 
     <section class="art-grid" aria-label="Artwork gallery">
 
-<article class="artwork art-a3 art-landscape stagger-1">
+<article class="artwork art-a3 art-landscape stagger-1 artwork-featured">
   <img src="prints-a3/sea-world.jpg" alt="Sea World illustration" loading="lazy">
   <div class="artwork-caption"><span>Sea World</span></div>
 </article>
 
-<article class="artwork art-a3 art-landscape stagger-2">
+<article class="artwork art-a3 art-landscape stagger-2 artwork-featured">
   <img src="prints-a3/zeus.jpg" alt="Zeus illustration" loading="lazy">
   <div class="artwork-caption"><span>Zeus</span></div>
 </article>
 
-<article class="artwork art-a3 art-landscape stagger-3">
+<article class="artwork art-a3 art-landscape stagger-3 artwork-featured">
   <img src="prints-a3/stillness.jpg" alt="Stillness illustration" loading="lazy">
   <div class="artwork-caption"><span>Stillness</span></div>
 </article>
 
-<article class="artwork art-a4">
+<article class="artwork art-a4 artwork-medium">
   <img src="prints-a4/4-x-tropical.jpg" alt="4 x Tropical illustration" loading="lazy">
   <div class="artwork-caption"><span>4 x Tropical</span></div>
 </article>
 
-<article class="artwork art-a4 stagger-1"> 
+<article class="artwork art-a4 stagger-1 artwork-medium"> 
   <img src="prints-a4/never-enough-mountains.jpg" alt="Never Enough Mountains illustration" loading="lazy">
   <div class="artwork-caption"><span>Never Enough Mountains</span></div>
 </article>
 
-<article class="artwork art-a4">
+<article class="artwork art-a4 artwork-medium">
   <img src="prints-a4/just-dive.jpg" alt="Just Dive illustration" loading="lazy">
   <div class="artwork-caption"><span>Just Dive</span></div>
 </article>
@@ -986,7 +1014,7 @@ grid-template-columns: repeat(6, minmax(0, 1fr));
     <div class="artwork-caption"><span>Van Sunset</span></div>
   </article>
 
-<article class="artwork art-a3">
+<article class="artwork art-a3 artwork-featured">
   <img src="prints-a3/adventure-x-4.jpg" alt="Adventure X 4">
   <div class="artwork-caption">
     <span>Adventure X 4</span>
@@ -1000,7 +1028,7 @@ grid-template-columns: repeat(6, minmax(0, 1fr));
   </div>
 </article>
 
-<article class="artwork art-a3 art-landscape">
+<article class="artwork art-a3 art-landscape artwork-featured">
   <img src="prints-a3/re-define-your-success.jpg" alt="Re-Define Your Success">
   <div class="artwork-caption">
     <span>Re-Define Your Success</span>
